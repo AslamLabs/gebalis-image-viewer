@@ -1,0 +1,12 @@
+bin/
+obj/
+pkg/
+.vs/
+setup/*.exe
+*.user
+*.suo
+*.zip
+*.exe
+settings.json
+hiddenattr.txt
+diagnostics.log
