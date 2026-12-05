@@ -1,0 +1,199 @@
+/* ============================================================
+   Glass theme (visionOS-style frosted surfaces)
+   Loaded after journal.css and library.css; every rule is scoped
+   to body.glass so the dark theme is untouched.
+   ============================================================ */
+body.glass{
+  --g-panel:linear-gradient(158deg,rgba(255,255,255,.20),rgba(255,255,255,.075));
+  --g-panel-2:linear-gradient(158deg,rgba(255,255,255,.26),rgba(255,255,255,.11));
+  --g-line:rgba(255,255,255,.38);
+  --g-line-soft:rgba(255,255,255,.22);
+  --g-shadow:0 22px 60px rgba(6,10,24,.34),0 2px 10px rgba(6,10,24,.18);
+  --g-inset:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.10);
+  --g-txt:#f8fafc;
+  --g-txt-dim:rgba(248,250,252,.72);
+  --g-accent:#9ff0c4;
+  --g-accent-2:#63d8a4;
+  --g-accent-ink:#0a2b1e;
+  --g-blur:blur(26px) saturate(180%);
+  color:var(--g-txt);
+  background:#101725;
+}
+/* ---------- backdrop behind the glass ---------- */
+#glassbg{position:fixed;inset:-60px;z-index:-1;pointer-events:none;display:none;
+  background:radial-gradient(120% 100% at 15% 10%,#5b7bd6 0%,transparent 55%),radial-gradient(110% 90% at 85% 15%,#c06fd0 0%,transparent 55%),radial-gradient(120% 100% at 50% 100%,#3f8fb0 0%,transparent 60%),linear-gradient(160deg,#243055,#12182c);
+  background-size:cover;background-position:center;filter:blur(46px) saturate(150%) brightness(.72);transform:scale(1.08)}
+#glassbg:after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 20% 10%,rgba(120,170,255,.35),transparent 60%),
+  radial-gradient(100% 80% at 85% 90%,rgba(255,170,220,.28),transparent 62%),
+  linear-gradient(180deg,rgba(12,18,34,.35),rgba(12,18,34,.55))}
+body.glass #glassbg{display:block}
+
+
+/* ---------- shared glass pieces ---------- */
+body.glass .rb,
+body.glass .jb,
+body.glass #bar button,
+body.glass #acts button,
+body.glass #vtop button,
+body.glass .fbtn{
+  background:var(--g-panel);backdrop-filter:var(--g-blur);-webkit-backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);border-radius:999px;color:var(--g-txt);
+  box-shadow:var(--g-shadow),var(--g-inset);
+}
+body.glass .rb{width:40px;height:40px;border-radius:999px;padding:10px}
+body.glass .rb:hover,body.glass .jb:hover,body.glass #bar button:hover,body.glass #acts button:hover{background:var(--g-panel-2)}
+body.glass .rb:active,body.glass .jb:active{transform:scale(.96)}
+body.glass .rb.on{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.6)}
+body.glass .jb{height:38px;padding:0 18px;font-size:13.5px;font-weight:600}
+body.glass .jb.on{background:linear-gradient(180deg,var(--g-accent),var(--g-accent-2));border-color:rgba(255,255,255,.5);color:var(--g-accent-ink);box-shadow:0 10px 26px rgba(80,210,160,.35),var(--g-inset)}
+body.glass .jb.dng2{background:linear-gradient(180deg,#ff9b9b,#f27070);border-color:rgba(255,255,255,.45);color:#3a0b0b}
+body.glass .jb:disabled{opacity:.45}
+
+/* ---------- top bar ---------- */
+body.glass #top{padding:14px 18px}
+body.glass #ttl b{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+body.glass #ttl small{color:var(--g-txt-dim)}
+body.glass #sbox{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);box-shadow:var(--g-shadow),var(--g-inset)}
+body.glass #sbox input{color:var(--g-txt)}
+body.glass #sbox input::placeholder{color:rgba(255,255,255,.62)}
+
+/* ---------- carousel + bottom bar ---------- */
+body.glass .cd{border-radius:22px;box-shadow:0 26px 70px rgba(4,8,20,.45),0 0 0 1px rgba(255,255,255,.22)}
+body.glass #bar{
+  left:50%;transform:translateX(-50%);right:auto;bottom:26px;width:min(720px,92vw);
+  padding:10px 16px;border-radius:999px;background:var(--g-panel);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #acts{
+  left:50%;right:auto;transform:translateX(-50%);bottom:96px;width:auto;padding:8px;border-radius:999px;gap:8px;
+  background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #bar input[type=range]{accent-color:#bfe9d4}
+body.glass #seek{background:rgba(255,255,255,.28)}
+
+/* ---------- library ---------- */
+body.glass #lib{padding:12px;gap:12px}
+body.glass #lside{
+  margin:12px 0 12px 12px;padding:14px;border-radius:26px;
+  background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #lmain{margin:12px 12px 12px 0;border-radius:26px;background:var(--g-panel);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);box-shadow:var(--g-shadow),var(--g-inset);overflow:hidden}
+body.glass #lside h1,body.glass #lside h4{color:var(--g-txt);opacity:.85}
+body.glass .si{border-radius:999px}
+body.glass .si.on{background:rgba(255,255,255,.30);box-shadow:var(--g-inset)}
+body.glass .si:hover{background:rgba(255,255,255,.16)}
+body.glass .sb{border-radius:999px;background:var(--g-panel-2);border:1px solid var(--g-line);box-shadow:var(--g-inset)}
+body.glass #ltb{background:transparent;border-bottom:1px solid var(--g-line-soft);gap:8px;padding:10px 12px}
+body.glass #lq,body.glass #ltb select,body.glass #epan select,body.glass #etop select{
+  background-color:rgba(255,255,255,.14);border:1px solid var(--g-line);color:var(--g-txt);border-radius:999px;box-shadow:var(--g-inset)}
+body.glass #lgrid{background:transparent}
+body.glass .lt{border-radius:18px;box-shadow:0 12px 30px rgba(4,8,20,.28),0 0 0 1px rgba(255,255,255,.22);overflow:hidden}
+body.glass .lt.on{box-shadow:0 0 0 2px var(--g-accent),0 16px 36px rgba(4,8,20,.3)}
+body.glass #lselbar{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:999px;
+  box-shadow:var(--g-shadow),var(--g-inset);margin:8px 12px}
+body.glass #lempty{color:var(--g-txt-dim)}
+
+/* ---------- editor ---------- */
+body.glass #ied{background:transparent;color:var(--g-txt)}
+body.glass #earea{background:repeating-conic-gradient(rgba(255,255,255,.06) 0 25%,rgba(255,255,255,.02) 0 50%) 0 0/24px 24px}
+body.glass #ebody{background:transparent}
+body.glass #etop,body.glass #etabs,body.glass #epan{background:rgba(255,255,255,.14);backdrop-filter:var(--g-blur);-webkit-backdrop-filter:var(--g-blur)}
+body.glass #etop{border-bottom:1px solid var(--g-line);box-shadow:0 10px 30px rgba(4,8,20,.22)}
+body.glass #etabs{border-inline-end:1px solid var(--g-line-soft)}
+body.glass #epan{border-inline-start:1px solid var(--g-line-soft);box-shadow:-12px 0 40px rgba(4,8,20,.22)}
+body.glass #ecv{background:#0d1220}
+body.glass #epan h4,body.glass #epan label{color:var(--g-txt)}
+body.glass .fgrid .fcell,body.glass #epan .fgrid>div{border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(4,8,20,.25),0 0 0 1px rgba(255,255,255,.18)}
+body.glass #epan .on,body.glass #epan .fcell.on{box-shadow:0 0 0 2px var(--g-accent),0 12px 30px rgba(4,8,20,.28)}
+body.glass #etop{background:var(--g-panel);backdrop-filter:var(--g-blur);border-bottom:1px solid var(--g-line);box-shadow:0 10px 30px rgba(4,8,20,.25)}
+body.glass #etabs{background:transparent}
+body.glass #etabs button{border-radius:999px;background:var(--g-panel);border:1px solid var(--g-line-soft);box-shadow:var(--g-inset)}
+body.glass #etabs button.on{background:rgba(255,255,255,.34);border-color:var(--g-line)}
+body.glass #epan{background:var(--g-panel);backdrop-filter:var(--g-blur);border-inline-start:1px solid var(--g-line);color:var(--g-txt)}
+body.glass #earea{background:rgba(10,14,26,.35)}
+body.glass #epan input[type=number],body.glass #epan textarea{background:rgba(255,255,255,.14);border:1px solid var(--g-line);color:var(--g-txt)}
+body.glass #epan .chips button,body.glass #epan .erow button{border-radius:999px}
+body.glass .edrail,body.glass #etools{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);
+  border-radius:22px;box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+
+/* ---------- settings ---------- */
+body.glass #setw{background:rgba(8,12,24,.35);backdrop-filter:blur(10px)}
+body.glass #setw .swb{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);
+  border-radius:28px;box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #setw .swh{border-bottom:1px solid var(--g-line-soft)}
+body.glass #setw nav{border-inline-end:1px solid var(--g-line-soft)}
+body.glass #setw nav button{border-radius:999px}
+body.glass #setw nav button.on{background:rgba(255,255,255,.30);box-shadow:var(--g-inset)}
+body.glass #setw .seg{background:rgba(255,255,255,.12);border:1px solid var(--g-line-soft);border-radius:999px;padding:3px}
+body.glass #setw .seg button{border-radius:999px}
+body.glass #setw .seg button.on{background:linear-gradient(180deg,var(--g-accent),var(--g-accent-2));color:var(--g-accent-ink);box-shadow:var(--g-inset)}
+body.glass #setw .li,body.glass #setw .fld .lst{background:rgba(255,255,255,.10);border:1px solid var(--g-line-soft);border-radius:18px}
+body.glass #setw .tg{border-radius:999px}
+
+/* ---------- dialogs, menus, dropdowns, toasts ---------- */
+body.glass #dlg{background:rgba(8,12,24,.32);backdrop-filter:blur(8px)}
+body.glass #dlg .dbx,body.glass #sto .bx,body.glass #jpick .bx,body.glass #cvm .bx{
+  background:var(--g-panel-2);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:26px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #cmenu{background:var(--g-panel-2);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:20px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #cmenu button{border-radius:999px;color:var(--g-txt)}
+body.glass #cmenu button:hover{background:rgba(255,255,255,.22)}
+body.glass #cmenu hr{border-top-color:var(--g-line-soft)}
+body.glass #fpop{background:var(--g-panel-2);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:22px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #fpop .fgh{background:transparent;color:var(--g-txt-dim)}
+body.glass #fpop .fi{border-radius:14px;color:var(--g-txt)}
+body.glass #fpop .fi:hover,body.glass #fpop .fi.hl{background:rgba(255,255,255,.22)}
+body.glass #fpop .fi.on{box-shadow:inset 0 0 0 1.5px var(--g-accent)}
+body.glass #toast{background:var(--g-panel-2);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:999px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #cvm,body.glass #sto{background:rgba(8,12,24,.32);backdrop-filter:blur(8px)}
+
+/* ---------- people ---------- */
+body.glass #ppl{background:rgba(8,12,24,.42);backdrop-filter:blur(10px)}
+body.glass #ppl .pcard{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:22px;
+  box-shadow:var(--g-shadow),var(--g-inset)}
+body.glass #ppl .pname{color:var(--g-txt)}
+body.glass #ppl .pnote,body.glass #ppl .pst{color:var(--g-txt-dim)}
+
+/* ---------- journal ---------- */
+body.glass #jbar{background:var(--g-panel);backdrop-filter:var(--g-blur);border-bottom:1px solid var(--g-line);box-shadow:0 10px 30px rgba(4,8,20,.25)}
+body.glass #jctx{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:999px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #jacts{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:22px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass #jed{background:var(--g-panel);backdrop-filter:var(--g-blur);border:1px solid var(--g-line);border-radius:26px;
+  box-shadow:var(--g-shadow),var(--g-inset);color:var(--g-txt)}
+body.glass .jtb{background:rgba(255,255,255,.10);border:1px solid var(--g-line-soft);border-radius:999px}
+
+/* ---------- scrollbars in glass ---------- */
+body.glass ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.42)!important}
+body.glass ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.62)!important}
+body.glass{scrollbar-color:rgba(255,255,255,.42) transparent}
+
+/* ---------- icons and type, matched to the glass look ---------- */
+body.glass svg{stroke-width:1.55;stroke:rgba(255,255,255,.95)}
+body.glass{letter-spacing:.15px}
+body.glass #ttl b{font-weight:600;font-size:19px;letter-spacing:.2px}
+body.glass #ttl small{font-size:11.5px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;opacity:.62}
+body.glass .h,body.glass .pnote,body.glass .pst,body.glass small,body.glass .pk,body.glass .pcount{color:var(--g-txt-dim);opacity:.78;font-weight:500}
+body.glass h3{font-weight:600;letter-spacing:.15px}
+body.glass label{font-weight:600;font-size:12.5px;letter-spacing:.2px;opacity:.85}
+body.glass .si span,body.glass .li .n,body.glass #ltit{font-weight:500;letter-spacing:.1px}
+body.glass #ltit{font-weight:600;font-size:16px}
+body.glass .lt .nm{font-weight:500}
+body.glass button,body.glass .jb,body.glass .rb{font-weight:600;letter-spacing:.15px}
+body.glass .fname span{font-weight:500}
+body.glass #cnt i{opacity:.55;font-style:normal}
+body.glass .fbtn{font-weight:600}
+body.glass #afav.on,body.glass #vfav.on{color:#ff4d7d;background:rgba(255,77,125,.22);box-shadow:0 0 0 1px rgba(255,150,180,.5),0 2px 12px rgba(255,77,125,.4)}
+body.glass #afav.on svg,body.glass #vfav.on svg{filter:drop-shadow(0 0 5px rgba(255,77,125,.85))}
+body.glass #afav,body.glass #vfav{color:#fff}
+body.glass .lt .lh{right:6px;top:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(10,12,20,.45);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+body.glass .lt.fav .lh{color:#ff5d8a;background:rgba(24,10,18,.6);text-shadow:0 0 9px rgba(255,93,138,.85),0 1px 3px rgba(0,0,0,.5)}
+body.glass #vtool .rb#vfav.on{background:rgba(255,77,125,.22)}
+
+/* constant top surface: same colour as the native caption (#1b2030), fading into the glass */
+body.glass:not(.gbar)::before{content:"";position:fixed;left:0;right:0;top:0;height:64px;z-index:0;pointer-events:none;background:linear-gradient(180deg,#1b2030 0%,rgba(27,32,48,.85) 35%,rgba(27,32,48,0) 100%)}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html{background:#141a30}</style>
+<title>Gebalis Image Viewer</title><link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="chrome.css">
+<style>
+@property --c1{syntax:'<color>';inherits:true;initial-value:#2a3556}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#141a30}
+@property --ac{syntax:'<color>';inherits:true;initial-value:#9fb4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:'Segoe UI','Tahoma',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+body{background:radial-gradient(120% 90% at 50% 20%,var(--c1),var(--c2));transition:--c1 .9s,--c2 .9s,--ac .9s}
+html[dir=rtl] body{font-family:'Segoe UI','Tahoma','Arial',sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:38px;height:38px;border-radius:50%;padding:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);display:grid;place-items:center;transition:background .15s,transform .1s}
+.rb:hover{background:rgba(255,255,255,.26)}.rb:active{transform:scale(.94)}.rb.on{background:rgba(255,255,255,.34)}
+#top{position:absolute;left:0;right:0;top:0;height:74px;display:flex;align-items:flex-start;justify-content:space-between;padding:14px 18px;z-index:20}
+#top .grp{display:flex;gap:10px;align-items:center;min-width:120px}#top .grp.r{justify-content:flex-end}
+#ttl{position:absolute;left:50%;top:14px;transform:translateX(-50%);text-align:center;max-width:46vw;pointer-events:none}
+#ttl b{display:block;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#ttl small{display:block;margin-top:3px;font-size:11px;opacity:.7}
+#sbox{height:38px;width:0;opacity:0;overflow:hidden;border-radius:19px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);transition:width .25s,opacity .2s;display:flex;align-items:center}
+#sbox.show{width:200px;opacity:1}#sbox input{all:unset;width:100%;padding:0 14px;font-size:13px;color:#fff;user-select:text}
+#sbox input::placeholder{color:rgba(255,255,255,.55)}
+#flow{position:absolute;left:0;right:0;top:78px;bottom:150px;perspective:1500px;perspective-origin:50% 45%;direction:ltr;overflow:hidden}
+.cd{position:absolute;left:50%;top:50%;border-radius:14px;background-size:cover;background-position:center;background-color:rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),width .4s,opacity .4s;cursor:pointer;will-change:transform}
+.cd.c{cursor:grab;background-color:rgba(0,0,0,.25);box-shadow:0 26px 60px rgba(0,0,0,.5)}.cd.c.pan{cursor:grabbing}
+.cd:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 30%,rgba(255,255,255,.05) 70%,rgba(0,0,0,.28));opacity:.8}
+.cd.c:after{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,0) 20%);opacity:1}
+.cd img.v{position:absolute;left:50%;top:50%;max-width:none;max-height:none;pointer-events:none;transform-origin:center;will-change:transform}
+.cd .cm{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;line-height:1.5;background:rgba(10,12,24,.75);z-index:2}
+#acts{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;gap:12px;z-index:15;direction:ltr}
+#acts .rb{width:36px;height:36px;padding:8px}
+#afav.on,#vfav.on{color:#ff5d8a;background:rgba(255,93,138,.22)}#afav.on:hover,#vfav.on:hover{background:rgba(255,93,138,.32)}
+#afav.on svg,#vfav.on svg{fill:currentColor;stroke:none;filter:drop-shadow(0 0 6px rgba(255,93,138,.7))}
+.dbx .jb:focus,.bx .jb:focus{outline:none;box-shadow:0 0 0 2px rgba(255,255,255,.6),0 0 14px rgba(130,200,255,.5)}
+#bar{position:absolute;left:24px;right:24px;bottom:20px;height:56px;display:flex;align-items:center;gap:14px;z-index:15;direction:ltr}
+#bar .ib{width:36px;height:36px;padding:7px;border-radius:50%;flex:none;transition:background .15s}#bar .ib:hover{background:rgba(255,255,255,.16)}
+#cnt{font-size:16px;font-weight:600;min-width:96px;font-variant-numeric:tabular-nums;white-space:nowrap}#cnt i{font-style:normal;opacity:.6;font-weight:500}
+#seek{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:rgba(255,255,255,.28);outline:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4);cursor:pointer}
+#zl{font-size:12px;min-width:40px;text-align:center;opacity:.8;font-variant-numeric:tabular-nums}
+#grid{position:absolute;left:0;right:0;top:78px;bottom:90px;overflow:auto;padding:10px 26px 20px;display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start;z-index:10}
+body.gridv #grid{display:grid}body.gridv #flow,body.gridv #acts{display:none}
+#grid::-webkit-scrollbar{width:10px}#grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:5px}
+.g{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.1) center/cover;cursor:pointer;position:relative;content-visibility:auto;contain-intrinsic-size:150px 150px;transition:transform .15s}
+.g:hover{transform:scale(1.03)}.g.sel{outline:3px solid var(--ac)}
+.g span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:10px;background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 0 10px 10px}
+#empty{position:absolute;left:0;right:0;top:78px;bottom:90px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;z-index:12;padding:30px}
+#empty.show{display:flex}#empty h2{margin:0;font-size:24px}#empty p{margin:0;opacity:.75;max-width:420px;line-height:1.6}
+.pb{padding:12px 26px;border-radius:26px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);font-size:15px;font-weight:600;transition:background .15s}.pb:hover{background:rgba(255,255,255,.32)}
+#menu{position:absolute;top:60px;z-index:40;min-width:230px;background:rgba(20,24,42,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#menu.show{display:block}html[dir=ltr] #menu{right:18px}html[dir=rtl] #menu{left:18px}
+#menu button,#menu .row{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;text-align:start}#menu button:hover{background:rgba(255,255,255,.12)}
+#menu hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 4px}
+#menu select{all:unset;margin-inline-start:auto;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.14);font-size:13px;cursor:pointer}#menu select option{color:#000}
+#toast{position:absolute;left:50%;bottom:150px;transform:translate(-50%,10px);padding:9px 16px;border-radius:20px;background:rgba(10,12,24,.85);font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:80vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#viewer{position:fixed;inset:0;background:#05060a;z-index:80;display:none;overflow:hidden;direction:ltr}
+#viewer.show{display:block}
+#vimg{position:absolute;left:50%;top:50%;max-width:none;max-height:none;cursor:grab;transition:opacity .25s;will-change:transform}#vimg.pan{cursor:grabbing}
+#vtool{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:30px;background:rgba(30,34,52,.7);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);transition:opacity .3s;z-index:3}
+#vtool .rb{background:none;border-color:transparent;width:38px;height:38px}#vtool .rb:hover{background:rgba(255,255,255,.18)}
+#vtop{position:absolute;left:0;right:0;top:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(rgba(0,0,0,.55),transparent);transition:opacity .3s;z-index:3}
+#vtop b{font-size:15px;font-weight:600;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vtop span{opacity:.75;font-size:13px;margin:0 14px}
+#viewer.idle #vtool,#viewer.idle #vtop{opacity:0}#viewer.idle{cursor:none}
+.va{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;z-index:3;transition:opacity .3s}#viewer.idle .va{opacity:0}
+#vprev{left:18px}#vnext{right:18px}
+#vmsg{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:40px;font-size:16px;line-height:1.7;z-index:2}
+</style></head><body>
+<div id="gbar"><div class="gb-drag"><svg id="gbico" viewBox="0 0 24 24" style="width:18px;height:18px;opacity:.95"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.4"/><path d="M4.5 17l4.5-4.5 3.5 3.5 3-3 4 4"/></svg><b id="gbt">Gebalis Image Viewer</b></div><div class="gb-btns"><button class="gb-b" id="gbmin" title="Minimize"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="gb-b" id="gbmax" title="Maximize"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button><button class="gb-b gb-x" id="gbclose" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div id="top">
+ <div class="grp"><button class="rb on" id="bflow" title="Carousel"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/></svg></button><button class="rb" id="bgrid" title="Grid"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.3"/><rect x="14" y="4" width="6" height="6" rx="1.3"/><rect x="4" y="14" width="6" height="6" rx="1.3"/><rect x="14" y="14" width="6" height="6" rx="1.3"/></svg></button></div>
+ <div id="ttl"><b id="tt">Images</b><small id="ts"></small></div>
+ <div class="grp r"><div id="sbox"><input id="sin" type="text" placeholder="Search"></div><button class="rb" id="bsearch" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button><button class="rb" id="bfold" title="Open folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></button><button class="rb" id="bimg" title="Open an image…"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M4.5 17l4.5-4.5 3.5 3.5 3-3 4 4"/></svg></button><button class="rb" id="bset" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+</div>
+<div id="menu"></div>
+<div id="flow"></div>
+<div id="grid"></div>
+<div id="empty"><h2 id="eh">Your photos go here</h2><p id="ep"></p><button class="pb" id="eopen">Open folder</button></div>
+<div id="acts">
+ <button class="rb" id="amore" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+ <button class="rb" id="afull" title="Full screen"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+ <button class="rb" id="arot" title="Rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
+ <button class="rb" id="aopen" title="Open folder"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button class="rb" id="afav" title="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg></button>
+ <button class="rb" id="ahide" title="Hide"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16"/></svg></button>
+ <button class="rb" id="aedit" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16zM14 6l4 4"/></svg></button>
+</div>
+<div id="bar">
+ <button class="ib" id="play" title="Slideshow"></button>
+ <div id="cnt">0 <i>/ 0</i></div>
+ <input type="range" id="seek" min="0" max="0" value="0">
+ <button class="ib" id="zout" title="Zoom out"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+ <span id="zl">100%</span>
+ <button class="ib" id="zin" title="Zoom in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></button>
+ <button class="ib" id="prev" title="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button class="ib" id="next" title="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="gcards"></div>
+<div id="viewer"><div id="vmsg"></div><img id="vimg" alt="" draggable="false">
+ <div id="vtop"><div style="display:flex;align-items:center;min-width:0"><b id="vname"></b><span id="vcnt"></span></div><button class="rb" id="vclose" title="Close" style="background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <button class="rb va" id="vprev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb va" id="vnext"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <div id="vtool">
+  <button class="rb" id="vzo" title="Zoom out"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+  <span id="vzl" style="min-width:48px;text-align:center;font-size:13px">100%</span>
+  <button class="rb" id="vzi" title="Zoom in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></button>
+  <button class="rb" id="vfit" title="Fit"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></button>
+  <button class="rb" id="v11" title="100%"><svg viewBox="0 0 24 24"><path d="M8 8v8M7 9l1-1M15 8l-2 1.2V16M18 8v8"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></button>
+  <button class="rb" id="vrl" title="Rotate left"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+  <button class="rb" id="vrr" title="Rotate right"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
+  <button class="rb" id="vhide" title="Hide"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM4 4l16 16"/></svg></button>
+  <button class="rb" id="vfav" title="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg></button>
+  <button class="rb" id="vplay" title="Slideshow"></button>
+ </div>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>

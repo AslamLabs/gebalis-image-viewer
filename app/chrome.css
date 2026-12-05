@@ -1,0 +1,19 @@
+/* In-page glass title bar (Glass mode only). The host hides the native caption and
+   shrinks the WebView2 by a 5px resize edge, so this bar sits at the top of the page. */
+#gbar{display:none;position:fixed;left:5px;right:5px;top:5px;height:40px;z-index:70;align-items:center;justify-content:space-between;padding:0 6px 0 12px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.10);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);border:1px solid rgba(255,255,255,.18);border-bottom:0;color:#fff;-webkit-app-region:drag}
+body.gbar #gbar{display:flex}
+body.gbar{--gbarh:45px}
+.gb-drag{display:flex;align-items:center;gap:9px;flex:1;min-width:0;height:100%;cursor:default}
+.gb-drag svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gb-drag b{font-size:12.5px;font-weight:600;letter-spacing:.2px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb-btns{display:flex;align-items:center;gap:2px}
+.gb-b{width:34px;height:30px;padding:7px;border:0;border-radius:8px;background:none;color:#fff;opacity:.8}
+.gb-b:hover{background:rgba(255,255,255,.16);opacity:1}
+.gb-b.gb-x:hover{background:#d33a4a;opacity:1}
+body.gbar #top{top:45px}
+body.gbar #flow{top:118px}
+body.gbar #grid{top:118px}
+body.gbar #empty{top:118px}
+body.gbar.cards #top{top:52px}
+body.gbar #gcards{top:45px}
+html[dir=rtl] #gbar{padding:0 12px 0 6px}
